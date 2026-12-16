@@ -86,4 +86,8 @@ public class ListaLineal {
         }
         
     }
+    
+    public Nodo stpoint(){
+        return this.stpoint;
+    }
 }

@@ -237,9 +237,13 @@ public class App extends javax.swing.JFrame {
         }
         
         Clear();
+        Nodo temp = this.list.stpoint();
+        Transaccion t;
         String res = "";
         for (int i = 0; i < this.list.getAmount(); i++) {
-            res += "";
+            t = ((Transaccion) temp.getData());
+            res += "[" + (i+1) + "]" + t.Print() + "\n";
+            temp = temp.Next();
         }
         this.printArea.setText(res);
     }//GEN-LAST:event_btnReportActionPerformed
