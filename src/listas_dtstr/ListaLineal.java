@@ -76,8 +76,13 @@ public class ListaLineal {
             this.stpoint = p;
             return;
         }
+        Nodo temp = this.stpoint;
+        
         if ( pos < 1 || pos > getAmount() ) {
             return;
+        }
+        for (int i = 1; i <= pos; i++) {
+            
         }
         
     }
