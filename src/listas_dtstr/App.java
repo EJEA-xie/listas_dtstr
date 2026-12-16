@@ -18,6 +18,13 @@ public class App extends javax.swing.JFrame {
     public App() {
         initComponents();
     }
+    public void Clear(){
+        this.txtAccount.setText("");
+        this.txtDate.setText("");
+        this.txtType.setText("");
+        this.txtAmount.setText("");
+        this.printArea.setText("");
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,21 +35,214 @@ public class App extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        txtAccount = new javax.swing.JTextField();
+        txtDate = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtType = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txtAmount = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        printArea = new javax.swing.JTextArea();
+        btnAddFirst = new javax.swing.JButton();
+        btnAddLast = new javax.swing.JButton();
+        btnRemoveFirst = new javax.swing.JButton();
+        btnReport = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setText("DTSTR Lista Lineal");
+
+        jLabel2.setText("Realizado Por: Erick Estupiñan");
+
+        jLabel3.setText("Ingresar Informacion");
+
+        jLabel4.setText("Codigo Cuenta");
+
+        jLabel5.setText("Fecha");
+
+        jLabel6.setText("Tipo Transaccion");
+
+        jLabel7.setText("Cantidad");
+
+        printArea.setColumns(20);
+        printArea.setRows(5);
+        jScrollPane1.setViewportView(printArea);
+
+        btnAddFirst.setText("Ingresar Inicio");
+        btnAddFirst.addActionListener(this::btnAddFirstActionPerformed);
+
+        btnAddLast.setText("Ingresar Final");
+        btnAddLast.addActionListener(this::btnAddLastActionPerformed);
+
+        btnRemoveFirst.setText("Eliminar Inicio");
+        btnRemoveFirst.addActionListener(this::btnRemoveFirstActionPerformed);
+
+        btnReport.setText("Reporte");
+        btnReport.addActionListener(this::btnReportActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(38, 38, 38)))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel7)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel4)
+                                    .addComponent(jLabel5)
+                                    .addComponent(jLabel6))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txtAccount, javax.swing.GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE)
+                                    .addComponent(txtDate)
+                                    .addComponent(txtType))))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnAddFirst)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnAddLast)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnRemoveFirst)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnReport)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel2)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel3)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(txtAccount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel6))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtAmount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel7)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAddFirst)
+                    .addComponent(btnAddLast)
+                    .addComponent(btnRemoveFirst)
+                    .addComponent(btnReport))
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAddFirstActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddFirstActionPerformed
+        // TODO add your handling code here:
+        if (this.list == null){
+            this.list = new ListaLineal();
+        }
+        
+        try{
+            Transaccion t = new Transaccion(
+                    this.txtAccount.getText().strip(),
+                    this.txtDate.getText().strip(),
+                    this.txtType.getText().charAt(0),
+                    Double.parseDouble(this.txtAmount.getText().strip())
+            );
+            this.list.addFirst(t);
+            Clear();
+            this.printArea.setText("Transaccion añadida al  \n"
+                    + "inicio de laa lista");
+        }catch (Exception e){
+            this.printArea.setText("Error en los datos de la transaccion");
+        }
+        
+    }//GEN-LAST:event_btnAddFirstActionPerformed
+
+    private void btnAddLastActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddLastActionPerformed
+        // TODO add your handling code here:
+        if (this.list == null){
+            this.list = new ListaLineal();
+        }
+        
+        try{
+            Transaccion t = new Transaccion(
+                    this.txtAccount.getText().strip(),
+                    this.txtDate.getText().strip(),
+                    this.txtType.getText().charAt(0),
+                    Double.parseDouble(this.txtAmount.getText().strip())
+            );
+            this.list.addLast(t);
+            Clear();
+            this.printArea.setText("Transaccion añadida al  \n"
+                    + "final de laa lista");
+        }catch (Exception e){
+            this.printArea.setText("Error en los datos de la transaccion");
+        }
+    }//GEN-LAST:event_btnAddLastActionPerformed
+
+    private void btnRemoveFirstActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveFirstActionPerformed
+        // TODO add your handling code here:
+        if (this.list == null){
+            Clear();
+            this.printArea.setText("No hay datos para eliminar");
+        }
+        
+        Clear();
+        this.printArea.setText("Se elimino la Transaccion: "+
+            ((Transaccion)this.list.delFirst().getData()).Print());
+        
+    }//GEN-LAST:event_btnRemoveFirstActionPerformed
+
+    private void btnReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportActionPerformed
+        // TODO add your handling code here:
+        if (this.list == null){
+            Clear();
+            this.printArea.setText("No hay datos para mostrar");
+        }
+        
+        Clear();
+        String res = "";
+        for (int i = 0; i < this.list.getAmount(); i++) {
+            res += "";
+        }
+        this.printArea.setText(res);
+    }//GEN-LAST:event_btnReportActionPerformed
 
     /**
      * @param args the command line arguments
@@ -68,7 +268,25 @@ public class App extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new App().setVisible(true));
     }
-
+    
+    private ListaLineal list;
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddFirst;
+    private javax.swing.JButton btnAddLast;
+    private javax.swing.JButton btnRemoveFirst;
+    private javax.swing.JButton btnReport;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea printArea;
+    private javax.swing.JTextField txtAccount;
+    private javax.swing.JTextField txtAmount;
+    private javax.swing.JTextField txtDate;
+    private javax.swing.JTextField txtType;
     // End of variables declaration//GEN-END:variables
 }

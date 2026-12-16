@@ -4,7 +4,6 @@
  */
 package listas_dtstr;
 
-import java.time.LocalDateTime;
 
 /**
  *
@@ -12,13 +11,13 @@ import java.time.LocalDateTime;
  */
 public class Transaccion {
     private String account;
-    private LocalDateTime date;
+    private String date;
     private char transType;
     private double amount;
     
-    public Transaccion (String acc, char type, double amount){
+    public Transaccion (String acc, String date, char type, double amount){
         this.account = acc;
-        this.date = LocalDateTime.now();
+        this.date = date;
         this.transType = type;
         this.amount = amount;
     }
@@ -32,7 +31,7 @@ public class Transaccion {
         return this.account;
     }
     
-    public LocalDateTime getDate(){
+    public String getDate(){
         return this.date;
     }
     
