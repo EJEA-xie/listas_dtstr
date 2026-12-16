@@ -24,7 +24,7 @@ public class ListaLineal {
     }
     
     public void addFirst(Object data){
-        if (this.stpoint == null){
+        if ( this.stpoint == null ){
             this.stpoint = new Nodo(data);
         }else{
             Nodo newN = new Nodo(data);
@@ -38,20 +38,20 @@ public class ListaLineal {
             this.stpoint = new Nodo(data);
         }else{
             Nodo temp = this.stpoint;
-            while (temp.Next() != null){
+            while ( temp.Next() != null ){
                 temp = temp.Next();
             }
-            temp.Link(new Nodo(data));
+            temp.Link( new Nodo(data) );
         }
     }
     
     public int getAmount(){
         int amount = 1;
         Nodo temp = this.stpoint;
-        if (temp == null) {
+        if ( temp == null ) {
             return 0;
         }
-        while (temp.Next() != null){
+        while ( temp.Next() != null ){
             amount += 1;
             temp = temp.Next();
         }
@@ -59,7 +59,7 @@ public class ListaLineal {
     }
     
     public Nodo delFirst(){
-        if (this.stpoint == null){
+        if ( this.stpoint == null ){
             return null;
         }
         Nodo temp = this.stpoint;
@@ -68,10 +68,17 @@ public class ListaLineal {
     }
     
     public void addNode(Object data){
-        addNode(new Nodo(data));
+        addNode( new Nodo(data) );
     }
     
-    public void addNode(Nodo p){
+    public void addNode(Nodo p, int pos){
+        if ( this.stpoint == null ){
+            this.stpoint = p;
+            return;
+        }
+        if ( pos < 1 || pos > getAmount() ) {
+            return;
+        }
         
     }
 }
