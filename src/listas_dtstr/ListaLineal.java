@@ -44,4 +44,26 @@ public class ListaLineal {
             temp.Link(new Nodo(data));
         }
     }
+    
+    public int getAmount(){
+        int amount = 1;
+        Nodo temp = this.stpoint;
+        if (temp == null) {
+            return 0;
+        }
+        while (temp.Next() != null){
+            amount += 1;
+            temp = temp.Next();
+        }
+        return amount;
+    }
+    
+    public Nodo delFirst(){
+        if (this.stpoint == null){
+            return null;
+        }
+        Nodo temp = this.stpoint;
+        this.stpoint = this.stpoint.Next();
+        return temp;
+    }
 }
