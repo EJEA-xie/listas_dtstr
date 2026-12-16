@@ -15,12 +15,12 @@ public class ListaLineal {
         this.stpoint = null;
     }
     
-    public ListaLineal(Object data){
-        this.stpoint = new Nodo(data);
-    }
-    
     public ListaLineal(Nodo p){
         this.stpoint = p;
+    }
+    
+    public ListaLineal(Object data){
+        this(new Nodo(data));
     }
     
     public void addFirst(Object data){
@@ -65,5 +65,13 @@ public class ListaLineal {
         Nodo temp = this.stpoint;
         this.stpoint = this.stpoint.Next();
         return temp;
+    }
+    
+    public void addNode(Object data){
+        addNode(new Nodo(data));
+    }
+    
+    public void addNode(Nodo p){
+        
     }
 }
