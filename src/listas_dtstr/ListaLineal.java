@@ -1,0 +1,47 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package listas_dtstr;
+
+/**
+ *
+ * @author xie
+ */
+public class ListaLineal {
+    private Nodo stpoint;
+    
+    public ListaLineal(){
+        this.stpoint = null;
+    }
+    
+    public ListaLineal(Object data){
+        this.stpoint = new Nodo(data);
+    }
+    
+    public ListaLineal(Nodo p){
+        this.stpoint = p;
+    }
+    
+    public void addFirst(Object data){
+        if (this.stpoint == null){
+            this.stpoint = new Nodo(data);
+        }else{
+            Nodo newN = new Nodo(data);
+            newN.Link(this.stpoint);
+            this.stpoint = newN;
+        }
+    }
+    
+    public void addLast(Object data){
+        if (this.stpoint == null){
+            this.stpoint = new Nodo(data);
+        }else{
+            Nodo temp = this.stpoint;
+            while (temp.Next() != null){
+                temp = temp.Next();
+            }
+            temp.Link(new Nodo(data));
+        }
+    }
+}
